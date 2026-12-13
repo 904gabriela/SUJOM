@@ -3,7 +3,12 @@
 Dónde está SUJOM, qué se ha hecho, qué falta y en qué orden.
 
 Rama `claude/sujom-otome-game-uxw5ev`, que es la rama por defecto del
-repositorio. 71 commits.
+repositorio. Lo que hay aquí está comprobado contra la revisión
+`5da2be9`.
+
+No se anota el número de commits: un clon superficial lo da truncado,
+así que el número engaña a quien lo compruebe. La referencia es la
+revisión.
 
 Complementa a los otros documentos, no los sustituye:
 
@@ -45,7 +50,7 @@ ya están dentro. Ellos creen que están chateando.
 | **Stickers** | **40 de 40 instalados.** |
 | **Fotos de perfil** | **4 de 4 instaladas.** |
 | **Retratos y expresiones** | Generados, en `assets/`. Provisionales. |
-| **Álbum** | **14 de 26 instaladas** (`ryu_ramen`, `kenta_cat`, `reiko_coffee`, `ryu_cross`, `lara_momo`, `kenta_ramen`, `lara_coffee`, `sys_chairs`, `lara_outfit`, `ryu_window`, `reiko_city`, `reiko_city` gemela, `reiko_office`, `ryu_lab`). El resto sigue dibujado por código. |
+| **Álbum** | El encargo son **23 imágenes base + 3 variantes pintadas**. Instaladas **13 bases + 1 variante**; quedan **10 bases + 2 variantes**. El resto sigue dibujado por código. Detalle en §3.3. |
 | **Comprobaciones** | Dos scripts. No hay suite ni CI. |
 | **Pieles** | Una, `piel-noche.css`, cargada siempre. No hay selector. |
 
@@ -158,11 +163,32 @@ en su dibujo:
 | **Lara** | Sándwich, su perro | No sale ella. Es lo que elegiría. |
 | **Reiko** | Bailando | Lo que dejó de hacer. |
 
-**El álbum, en marcha.** 26 fotos en 16 escenas. Descontando el archivo
-vacío, la foto repetida a propósito y la puerta que sale dos veces:
-**23 imágenes base + 3 gemelas pintadas = 26**. Las otras cuatro
-«gemelas» las hace el motor o reutilizan otra imagen: contar fotos con
-versión corrupta no es contar encargos.
+**El álbum, en marcha.** 26 entradas en `data/photos.js`, en 16
+escenas. Pero las entradas no son el encargo: descontando el archivo
+vacío, la foto repetida a propósito y la puerta que sale dos veces,
+el encargo son **23 imágenes base + 3 variantes pintadas**. Las otras
+tres «gemelas» las hace el motor (`nosun`, `dup`) o reutilizan otra
+imagen (`lara_momo2`): contar fotos con versión corrupta no es contar
+encargos.
+
+**Instaladas: 13 bases + 1 variante**, que son 14 ficheros en
+`assets/album/` y 14 de las 26 entradas —`lara_momo2` reutiliza el
+fichero de `lara_momo`—:
+
+| | |
+|---|---|
+| Bases | `ryu_window` `ryu_ramen` `ryu_cross` `ryu_lab` `kenta_ramen` `kenta_cat` `lara_momo` `lara_outfit` `lara_coffee` `reiko_office` `reiko_coffee` `reiko_city` `sys_chairs` |
+| Variante | `reiko_city_corrupta` |
+
+**Quedan 10 bases + 2 variantes.** Las bases: `ryu_fw` `ryu_hosp`
+`kenta_city` `kenta_room` `kenta_paper` `lara_fest` `lara_paper`
+`reiko_paper` `reiko_door` (la misma puerta sirve para `sys_door`) y
+`group_fest`. Las variantes: `ryu_fw` y `kenta_room`. `lara_empty` no
+lleva arte: el código ya dibuja su «SIN DATOS».
+
+⚠️ **Tres de esas diez bases son los fondos de papel** —`kenta_paper`,
+`lara_paper`, `reiko_paper`— y hoy no se pueden instalar aunque estén
+pintadas. El motivo está en §6.
 
 ### 3.4 Herramientas
 
@@ -174,6 +200,10 @@ versión corrupta no es contar encargos.
   encuadre, marco, tono de piel contra el arte pintado, y dispersión de
   piel dentro del conjunto. Cada umbral lleva escrito de dónde sale.
 - **`tools/procesa_ui.py`** — piezas de interfaz.
+- **`tools/mide_luna.py`** — encuentra la luna en una foto pintada y
+  escribe la línea de `luna: [cx, cy, r]` lista para pegar. Si no está
+  seguro lo dice en vez de inventar un número. El `dup` no se mide
+  aquí a propósito: es composición, no medida.
 - **`tools/comprueba_guardado.js`** — la red de `state.js`: guardar,
   cargar y comprobar que vuelve lo mismo, más una huella de la forma
   del guardado. Verificado que **salta** ante un cambio de forma real y
@@ -241,27 +271,79 @@ a redibujar.
 
 Cosas que faltan y que no son obvias.
 
-### El álbum no tiene por dónde entrar
+### Los tres `paper` no admiten fondo pintado
 
-**`photo()` en `src/engine/art.js` sólo sabe dibujar SVG.** No existe
-el equivalente de `portraits.js` para las fotos: los personajes tienen
-capa de resolución con respaldo automático, el álbum no.
+**La entrada general de imágenes ya existe**, y con ella se han
+instalado 14 ficheros. Una imagen aprobada entra en dos pasos: el
+fichero en `assets/album/`, y el campo `img` (o `imgCorrupt`) en
+`data/photos.js`. Lo resuelve `artLayer()` en `src/engine/art.js`, que
+mete un `<image>` dentro del mismo grupo donde se dibuja la escena SVG.
+Esa colocación es la que hace que el glitch y las anomalías sigan
+funcionando encima del arte, sin tocar interfaz.
 
-Consecuencia práctica: **aunque se aprueben las 23 imágenes, hoy no hay
-manera de meterlas en el juego.** Hace falta:
+**El respaldo sí necesita `onerror`.** Colocar la imagen encima de la
+escena debería bastar para que, al faltar el fichero, se vea el dibujo
+de debajo, y no basta: Chromium pinta su icono de «imagen rota»
+estirado a 160×160 y lo tapa. Por eso el elemento que se emite es
 
-1. Un campo en `data/photos.js` que apunte al fichero.
-2. Que `photo()` lo use y caiga en la escena SVG si falta.
-3. Volver a medir las coordenadas de `luna` y `dup`, que están tomadas
-   sobre el SVG actual y no valdrán sobre una imagen pintada.
+    <image href="…" … onerror="this.remove()"/>
 
-Es trabajo de motor, no de arte, y **conviene hacerlo antes de generar
-las 23**, no después.
+y quitarse a sí mismo es lo que descubre el dibujo. Se vio en el
+navegador; en node no se nota, porque allí nadie carga la imagen.
 
-⚠️ **Ya hay dos imágenes aprobadas —`ryu_ramen` y `kenta_cat`— esperando
-a que esto exista.** Cuanto más se tarde, más imágenes aprobadas se
-acumulan sin poder comprobarse dentro del juego, que es donde de verdad
-se ve si funcionan. **Es el siguiente paso.**
+⚠️ El comentario de bloque que hay encima de `artLayer()` dice «pero
+sin `onerror`». **Está desfasado y contradice al propio código** doce
+líneas más abajo. Manda la implementación.
+
+**Lo que no admite arte son los tres documentos.** `artLayer()` tiene
+una salida temprana:
+
+    if (def.doc) return '';
+
+O sea que a `kenta_paper`, `lara_paper` y `reiko_paper` se les puede
+pintar el papel, pero hoy el motor lo descarta. No es un descuido:
+ahí el texto lo pinta el código **encima** del papel, y una imagen
+puesta en esa capa taparía justo lo que el jugador tiene que leer.
+
+Para admitirlos hay que **partir la escena `paper` en papel y texto, y
+meter la imagen entre los dos**. Es trabajo de motor, pequeño y
+localizado, y conviene hacerlo **antes** de encargar los tres fondos,
+no después: hasta que exista no hay manera de comprobar dentro del
+juego si un papel pintado funciona debajo del texto.
+
+### Las coordenadas de las anomalías, una por una
+
+Las dos anomalías de código llevan coordenadas en `data/photos.js`
+medidas en el espacio del SVG, 160×160. Lo que se puede afirmar de cada
+una no es lo mismo:
+
+- **`luna` (`nosun`) — resuelto y aplicado.** Existe
+  `tools/mide_luna.py`, que busca la mancha compacta más brillante de
+  la mitad superior, imprime la línea lista para pegar y **dice que no
+  está seguro en vez de inventar un número**. La única foto afectada
+  es `ryu_window`, ya tiene arte instalado, y su coordenada
+  —`luna: [80, 34, 7]`— lleva anotado en el propio `photos.js` que
+  está medida sobre `assets/album/ryu_window.jpg`. Lo que **no** está
+  verificado es el resultado visual: que el disco caiga encima de la
+  luna hay que mirarlo en el juego, y eso no se ha hecho desde aquí.
+
+- **`dup` — mecanismo implementado y validado en su día; falta
+  revalidar con el arte definitivo.** Conviene separar cuatro cosas,
+  porque no son la misma:
+
+  | | |
+  |---|---|
+  | **Mecanismo implementado** | Sí. `dup` clona el grupo de la escena con `<use href="#esc">`, y `<use>` arrastra el `<image>` que mete `artLayer()`. El mismo código que copiaba vectores copia un raster. |
+  | **Validación histórica** | Sí, sobre raster y en navegador. El commit `e13bd38` la documenta: se midieron los dos bloques, **12.512 píxeles idénticos y 0 diferencias**, con 16 filas discrepantes allí donde la banda de glitch cruza cada copia a distinta altura, cosa que ya pasaba con el dibujo vectorial. |
+  | **Validación actual** | **No repetida.** Nadie la ha vuelto a ejecutar en esta revisión, y una prueba de septiembre no garantiza el estado de hoy. |
+  | **Validación pendiente** | Con el arte definitivo de `kenta_city`, que es la única entrada con coordenadas (`dup: {de,a}`) y todavía no tiene imagen. |
+
+  Y esas coordenadas no se miden con herramienta a propósito —elegir
+  qué dos trozos son «el mismo edificio» es composición, no medida—,
+  así que al llegar la base pintada hay que **volver a elegirlas a
+  ojo**. `lara_momo2` lleva `anomaly: 'dup'` y arte instalado, pero no
+  lleva `dup`, así que no dibuja nada: ahí la anomalía es la foto
+  repetida entera.
 
 ### Lo que no verifica nadie
 
@@ -289,17 +371,26 @@ Los sujetos van del C-02 al C-05. O significa algo, o es un hueco.
 
 ### Ahora — terminar el álbum
 
-1. **Construir la entrada de arte del álbum** (hueco de arriba). Antes
-   de generar, no después.
+1. ~~Construir la entrada de arte del álbum.~~ **Hecha.** La entrada
+   general existe y ya ha metido 14 ficheros.
 2. ~~Relanzar `kenta_cat`.~~ **Hecha y aprobada**, igual que
    `ryu_ramen`. Las dos escenas de prueba están cerradas.
-3. **Las 21 escenas restantes**, en tandas de dos o tres. La receta
-   está validada con las dos, y las reglas que costaron están en
+3. **Partir la escena `paper`** para que admita fondo pintado debajo
+   del texto (§6). Antes de encargar los tres papeles, no después.
+4. **Las 7 bases que no son papel**, en tandas de dos o tres:
+   `ryu_fw` `ryu_hosp` `kenta_city` `kenta_room` `lara_fest`
+   `reiko_door` `group_fest`. La receta está validada con las dos
+   escenas de prueba, y las reglas que costaron están en
    `DECISIONES.md`: el sujeto manda sobre la prohibición, la referencia
    es el diseño de personaje y no el avatar, y el registro se comprueba
    abriendo los `portrait.png`.
-4. **Las 2 gemelas pintadas** (`ryu_fw` y `kenta_room`). Las otras
-   cuatro ya las hace el código.
+5. **Las 2 variantes pintadas** (`ryu_fw` y `kenta_room`). Las otras
+   tres ya las hace el código o reutilizan otra imagen.
+6. **Los 3 fondos de papel**, cuando el punto 3 esté hecho.
+7. **Al llegar `kenta_city`: volver a elegir las coordenadas de `dup`**
+   sobre la imagen pintada (§6).
+
+En total quedan **10 bases + 2 variantes**.
 
 Cada tanda cuesta una vuelta de conversación: `cdn.openart.ai` no llega
 desde la sesión, así que el agente lanza y Gabriela descarga el zip y
@@ -326,12 +417,15 @@ Reiko, y cambiar de piel a Ryu y a Lara.
 
 ## 8. Decisiones pendientes de Gabriela
 
-Ninguna bloquea el álbum salvo la primera, y sólo cuando se llegue a
-esa foto.
+**Ninguna bloquea el álbum.**
 
-- **`sys_chairs`** — «OCUPACIÓN: 4/4 · PROTOCOLO: LAZO DORADO». Cuatro
-  sillones con los cuatro dentro. Es la foto que lo cuenta todo, y no
-  está decidido si se les ve la cara.
 - **En qué año transcurre el juego.** Bloquea el arreglo de las fechas.
 - **Si hacen falta más pieles.** Hoy hay una y no hay selector.
 - **Si el C-01 significa algo** o es un descuido.
+
+**`sys_chairs` ha salido de esta lista.** Lo que faltaba de ella —si se
+les ve la cara— está decidido en `art-crudo/DECISIONES.md`, sección
+«El laboratorio: DECIDIDO»: caras medio cubiertas por un visor, nunca
+juntos en la misma habitación, rodeados de máquinas y no de hospital,
+ropa gris de la instalación, y la foto es un mosaico de 2×2 con una
+cámara por persona que monta el código. Su arte está instalado.

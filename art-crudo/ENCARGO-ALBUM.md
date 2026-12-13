@@ -190,13 +190,14 @@ De los errores ya cometidos, por orden de cuántas veces han pasado:
    línea del prompt. Y es el que más pesa a 107 px: lejos, el sujeto
    se convierte en una mancha.
 
-## Lo que todavía no está decidido
+## Lo de este encargo está decidido
 
-- **`sys_chairs`** dice «OCUPACIÓN: 4/4 · PROTOCOLO: LAZO DORADO».
-  Cuatro sillones con los cuatro dentro. Es la foto que lo cuenta
-  todo, y no está escrito si se les ve la cara o no.
-
-Y nada más. Lo demás está decidido.
+Lo último que quedaba abierto era `sys_chairs` —«OCUPACIÓN: 4/4 ·
+PROTOCOLO: LAZO DORADO», si se les ve la cara o no— y está resuelto en
+`DECISIONES.md`, sección **«El laboratorio: DECIDIDO»**, junto con todo
+lo demás de la instalación: caras medio cubiertas por un visor, nunca
+juntos en la misma habitación, máquinas en vez de hospital, ropa gris
+de la instalación, y el mosaico de 2×2 que monta el código.
 
 ## Los tres `paper`: decidido y hecho
 

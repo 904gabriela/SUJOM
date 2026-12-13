@@ -4,7 +4,10 @@ Para un agente nuevo que tiene el repositorio pero no la conversación.
 Todo lo que hay aquí está comprobado contra el código, no supuesto.
 
 Rama de trabajo: `claude/sujom-otome-game-uxw5ev`.
-El traspaso se actualiza con el trabajo; mira `git log` para el estado.
+Comprobado contra la revisión `5da2be9`. El traspaso se actualiza con el
+trabajo; mira `git log` para el estado. No te fíes del número de
+commits que te dé `git rev-list --count`: los clones de sesión suelen
+ser superficiales y lo dan truncado.
 
 > Antes de nada: **`BIBLIA.md` manda.** Cuando el guion y ese documento
 > no coincidan, el que está mal es el guion. Este traspaso describe el
@@ -96,7 +99,30 @@ una línea de interfaz.
 
 **`src/engine/art.js`** — Dibuja por código, en SVG, los retratos, los
 chibis, las 16 escenas del álbum y las cámaras. Es el respaldo de todo
-lo anterior y también lo que se ve ahora mismo en el álbum.
+lo anterior, y en el álbum es lo que se ve en las entradas que todavía
+no tienen arte pintado.
+
+Dentro vive **`artLayer()`, la entrada de arte del álbum**, que es a
+las fotos lo que `portraits.js` a los personajes. Lee `img` /
+`imgCorrupt` de `data/photos.js` y mete un `<image>` **dentro del mismo
+grupo** donde se dibuja la escena SVG. Esa colocación es la que mantiene
+el glitch y las anomalías funcionando encima del arte. Así que una
+imagen aprobada entra en dos pasos —el fichero en `assets/album/` y el
+campo en `data/photos.js`— sin tocar interfaz.
+
+**El respaldo depende de `onerror="this.remove()"`**, que el elemento
+lleva. No sobra: sin él, cuando el fichero falta, Chromium pinta su
+icono de «imagen rota» estirado a 160×160 y tapa la escena SVG, o sea
+que el respaldo no respalda. El elemento se quita a sí mismo y entonces
+se ve el dibujo. Comprobado en el navegador; en node no se aprecia,
+porque allí nadie carga la imagen.
+
+⚠️ **El comentario de bloque de `artLayer()` dice «pero sin `onerror`»
+y está desfasado**: contradice al código que hay doce líneas más abajo.
+Si los dos no coinciden, manda la implementación.
+
+**La excepción son los tres `paper`:** `artLayer()` sale con
+`if (def.doc) return ''`. Ver la ⚠️ de la sección 5.
 
 **`src/engine/story.js`** — Registro de sesiones, desbloqueos, reloj
 interno, fases y no-leídos. `audit()` y `stats()` existen y son útiles
@@ -153,9 +179,30 @@ Decisiones tomadas, con su motivo. **No deshacerlas sin hablarlo.**
    - `nosun` — la luna que lleva tres semanas sin moverse.
 
    ⚠️ **Las dos llevan coordenadas en `data/photos.js`** (`luna:
-   [cx,cy,r]`, `dup: {de,a}`) **medidas sobre el SVG actual.** En
-   cuanto entre arte pintado hay que volver a medirlas o la luna
-   aparecerá pegada en un trozo de cielo vacío.
+   [cx,cy,r]`, `dup: {de,a}`) **en el espacio del SVG, 160×160.** Al
+   entrar arte pintado hay que rehacerlas, y el estado de cada una no
+   es el mismo:
+
+   - **`luna` — hecho.** Existe `tools/mide_luna.py`, que la encuentra
+     en la imagen pintada y escribe la línea lista para pegar (y dice
+     que no está seguro en vez de inventar un número). La única foto
+     afectada, `ryu_window`, ya tiene arte y su coordenada está medida
+     sobre el `.jpg`, anotado en `photos.js`. El resultado visual
+     dentro del juego no está verificado.
+   - **`dup` — implementado y validado en su día; pendiente de
+     revalidar.** Funciona sobre raster sin tocar nada, porque `dup`
+     clona el grupo de la escena con `<use href="#esc">` y eso arrastra
+     el `<image>` que mete `artLayer()`. **Se comprobó en navegador**
+     en el commit `e13bd38`, midiendo los dos bloques: 12.512 píxeles
+     idénticos, 0 diferencias, y 16 filas discrepantes sólo donde la
+     banda de glitch cruza cada copia a distinta altura —algo que ya
+     pasaba con el dibujo vectorial—. **Esa prueba no se ha repetido en
+     esta revisión y no garantiza el estado actual.** Queda pendiente
+     revalidarla con el arte definitivo de `kenta_city`, la única
+     entrada con coordenadas, que aún no tiene imagen. Y no hay
+     herramienta a propósito —elegir qué dos trozos son «el mismo
+     edificio» es composición—, así que al llegar esa base hay que
+     volver a elegirlas a ojo.
 
 7. **Lo que el jugador tiene que leer como prueba va fuera del filtro
    de corrupción.** El glitch es ambiente; una prueba ilegible no
@@ -205,7 +252,7 @@ la partida se pierde sin que nadie se entere. Comprueba cuatro cosas:
 
 **`conditions.js`, `story.js`, `chat.js` y la interfaz no los mira
 nadie**, y es una decisión de Gabriela, no un descuido: no los está
-tocando nadie y lo que viene son 21 escenas de arte. Cuando alguien
+tocando nadie y lo que viene es arte del álbum. Cuando alguien
 vaya a tocar esos sistemas, se cubren entonces. **No montes una suite
 ni añadas `package.json`** sin preguntar.
 
@@ -283,8 +330,11 @@ has visto como si la hubieras visto.
 
 **El reparto de trabajo:** Gabriela pone y aprueba la dirección de
 arte; tú la conviertes en aplicación. Cuando algo es una decisión
-suya —el año del juego, si a los cuatro se les ve la cara en
-`sys_chairs`— se pregunta, no se elige.
+suya —el año del juego, si hacen falta más pieles, si el C-01 significa
+algo— se pregunta, no se elige. La lista al día está en `ESTADO.md`
+§8; aquí no se duplica para que no se desincronicen. Lo del
+laboratorio, que estuvo abierto, ya está cerrado: ver `DECISIONES.md`,
+«El laboratorio: DECIDIDO».
 
 **Los encargos escritos** están en `art-crudo/`:
 `ENCARGO-PERSONAJES.md` (lo que se le pasa a la artista),
@@ -306,12 +356,23 @@ pagados.
 
 El plan está escrito en `art-crudo/ENCARGO-ALBUM.md`. Resumen:
 
-- Son **26 fotos** en `data/photos.js`, en 16 escenas.
+- Son **26 entradas** en `data/photos.js`, en 16 escenas. Pero las
+  entradas no son el encargo.
 - Descontando el archivo vacío, la foto repetida a propósito y la
-  puerta que sale dos veces: **23 imágenes base + 6 gemelas
-  corruptas**.
-- **Hecho ya:** los tres documentos (texto por código) y las dos
-  anomalías de código.
+  puerta que sale dos veces, el encargo son **23 imágenes base + 3
+  variantes pintadas**. Las otras tres «gemelas» las hace el motor
+  (`nosun`, `dup`) o reutilizan otra imagen (`lara_momo2`): contar
+  fotos con versión corrupta no es contar encargos.
+- **Instaladas 13 bases + 1 variante. Quedan 10 bases + 2 variantes**,
+  y entre esas diez bases están los **tres fondos de papel**.
+- **Hecho ya:** el texto de los tres documentos (lo pone el código) y
+  las dos anomalías de código.
+
+  ⚠️ Pero **el papel pintado de los tres documentos todavía no entra**:
+  `artLayer()` hace `if (def.doc) return ''`, porque una imagen en esa
+  capa taparía el texto que el jugador tiene que leer. Hay que partir
+  la escena `paper` en papel y texto y meter la imagen entre los dos.
+  **Hazlo antes de encargar los tres fondos**, no después.
 - **`ryu_ramen` — APROBADA.** Estuvo rechazada dos veces: primero por
   marcas comerciales (Pepsi, Coca-Cola, «CUP NOODLES») y después
   porque, ya sin marcas, la escena no decía «tienda» ni «barato». Se
@@ -327,7 +388,11 @@ El plan está escrito en `art-crudo/ENCARGO-ALBUM.md`. Resumen:
   nadie. **La referencia del álbum es `portrait.png`, el diseño de
   personaje, nunca `avatar.png`** — está en `BIBLIA.md` y en
   `DECISIONES.md`, «La referencia arrastra su equipaje».
-- **Pendiente:** las 21 escenas restantes. No las lances de golpe.
+- **Pendiente:** 10 bases y 2 variantes. En orden: primero las **7
+  bases que no son papel** —`ryu_fw` `ryu_hosp` `kenta_city`
+  `kenta_room` `lara_fest` `reiko_door` `group_fest`—, luego las **2
+  variantes** (`ryu_fw` y `kenta_room`), y los **3 fondos de papel**
+  sólo cuando la escena `paper` admita imagen. No las lances de golpe.
 
 **Antes de pedir la primera:** las cuatro reglas que costaron estas dos
 escenas están en `art-crudo/DECISIONES.md` y se resumen en que el
