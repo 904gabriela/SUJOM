@@ -10077,7 +10077,7 @@ Standing constraints from earlier in the project that remain in force:
 - Do not use her original sketches ("Son bocetos iniciales… NO LOS USES") — later superseded only when she herself asked for her B&W line art to be coloured.
 - Do not use Claude-drawn chibis as the characters.
 - "No te fijes de las fuentes en el gdd. Eran sugerencias predeterminadas" — ignore the GDD's font choices.
-- Security constraint (from system context, preserved verbatim): *"The user's email address is gabriela.e.marchese@gmail.com. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks."*
+- Security constraint (from system context, preserved verbatim): *"The user's email address is [correo retirado]. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks."*
 
 2. **Key Technical Concepts:**
 
@@ -11863,7 +11863,7 @@ Gabriela is building **ASSIST: Connected Hearts**, an otome game in `904gabriela
 
 Standing division of labour: she supplies/approves art direction; I turn it into a working app. She has ~10,047 OpenArt credits (Plus plan).
 
-Security constraint, preserved verbatim: *"The user's email address is gabriela.e.marchese@gmail.com. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks."*
+Security constraint, preserved verbatim: *"The user's email address is [correo retirado]. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks."*
 
 2. **Key Technical Concepts:**
 
@@ -14200,7 +14200,7 @@ Gabriela is building **ASSIST: Connected Hearts**, an otome game in `904gabriela
 
 Standing division of labour: she supplies/approves art direction; I turn it into a working app. Credits went from ~10,047 to ~6,351 over the session.
 
-**Security constraint, preserved verbatim:** *"The user's email address is gabriela.e.marchese@gmail.com. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks."*
+**Security constraint, preserved verbatim:** *"The user's email address is [correo retirado]. Use it only to identify the user, such as for authorship, attribution, or filtering their own work. Never send it to an unrelated service, such as in a request header, URL, or payload, unless the user explicitly asks."*
 
 2. **Key Technical Concepts:**
 
