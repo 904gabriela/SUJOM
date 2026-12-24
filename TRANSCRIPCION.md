@@ -1,11 +1,16 @@
-# Transcripción — SUJOM
+# Transcripción completa — SUJOM
 
-Sacada del registro de la sesión, no reconstruida de memoria.
+Del primer mensaje hasta hoy.
 
-Sale la conversación entera: lo que escribió Gabriela y lo que
-respondí yo. Las llamadas a herramientas van resumidas en una
-línea gris, porque el detalle de lo que hicieron ya está en los
-commits y en los documentos del repositorio.
+Sale de dos sitios, porque el contenedor de la sesión se
+reemplazó por el camino y se llevó el registro original.
+Lo de antes viene de la versión commiteada de este mismo
+fichero, generada de aquel registro mientras existía; lo de
+después, del registro actual. Se cosen por el último turno que
+tenía el fichero, así que no hay hueco ni nada repetido.
+
+Las imágenes van marcadas pero no incrustadas, y las llamadas a
+herramientas van resumidas: su detalle está en los commits.
 
 ---
 
@@ -15571,3 +15576,159 @@ Hay una transcripción real en disco — esta sesión se comprimió al principio
 311 MB para 12.762 líneas — casi todo son imágenes en base64. Extraigo sólo la conversación.
 
 > *3 pasos con herramientas: Bash*
+
+> *6 pasos con herramientas: Bash, SendUserFile*
+
+## Claude  <sub>2026-09-23</sub>
+
+Ahí la tienes.
+
+**Qué lleva:** 288 turnos tuyos y 768 míos, **del 27 de agosto al 23 de septiembre** — o sea el proyecto entero, no sólo esta sesión. Empieza en tu master prompt original y llega hasta el mensaje de hace un momento. 129.000 palabras.
+
+**Qué no lleva:** las 186 imágenes que adjuntaste van marcadas como `[adjunta N imágenes]` pero no van incrustadas — el registro pesa 311 MB y casi todo es base64. Y las llamadas a herramientas van resumidas en una línea (`3 pasos con herramientas: Bash`) en vez de con su salida entera, porque si no la transcripción sería ilegible y el detalle de lo que hicieron ya está en los 78 commits.
+
+**Es del registro, no de mi memoria.** Importa decirlo: esta conversación se comprimió una vez, así que hay tramos que yo no recuerdo palabra por palabra. El fichero sí los tiene, porque sale del `.jsonl` de la sesión.
+
+**No la he subido al repositorio, y quería preguntarte antes.** Una vez en el historial de git está para siempre y la ve cualquiera con acceso — incluida la artista, cuando le des el repo. Es una conversación de trabajo vuestra, con decisiones a medio cocer y cosas que descartamos. Tú sabrás si quieres eso ahí dentro.
+
+Si la quieres en el repo, dímelo y la commiteo. Si la quieres sólo para ti, ya la tienes descargada y el fichero desaparece cuando se recicle el contenedor.
+
+## Gabriela  <sub>2026-09-23</sub>
+
+Stop hook feedback:
+[~/.claude/stop-hook-git-check.sh]: There are untracked files in the repository. Please commit and push these changes to the remote branch.
+
+## Claude  <sub>2026-09-23</sub>
+
+El hook pide commitear lo que está sin seguir, y eso es justo la transcripción — que dejé fuera a propósito hasta que decidas. No voy a commitearla por un hook, así que la saco del repositorio: ya la tienes descargada.
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-09-23</sub>
+
+Repositorio limpio y sincronizado con el remoto, sin nada pendiente.
+
+La transcripción **la tienes descargada** y sigue en el directorio de trabajo temporal, junto con el script que la genera (`transcribe.py`). Si decides que sí la quieres en el repo, la vuelvo a meter y la commiteo en un segundo — y si más adelante quieres una versión actualizada, el script la regenera desde el registro.
+
+La decisión sigue siendo tuya: una vez en el historial de git, la ve cualquiera con acceso al repositorio.
+
+## Gabriela  <sub>2026-09-23</sub>
+
+Si. Añádela al git
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-09-23</sub>
+
+El otro agente ha pusheado mientras tanto. Me pongo encima de su trabajo en vez de pisarlo.
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-09-23</sub>
+
+Subida — `5da2be9`, encima del trabajo del otro agente sin pisar nada.
+
+`TRANSCRIPCION.md` está ya en la raíz del repositorio: 288 turnos tuyos, 768 míos, del 27 de agosto al 23 de septiembre.
+
+Ahora el repo tiene las dos capas: los documentos dicen **qué** se decidió y por qué, y la transcripción dice **cómo se llegó ahí** — que a veces es lo único que explica por qué una regla está redactada como está.
+
+Y de paso veo que el otro agente ha avanzado bastante mientras tanto: `reiko_office`, la gemela de `reiko_city`, `ryu_lab`. Cinco commits de álbum.
+
+## Gabriela  <sub>2026-12-24</sub>
+
+Can you please confirm
+
+## Claude  <sub>2026-12-24</sub>
+
+Confirmo contra el remoto, no contra lo local — el contenedor se reemplazó y lo de aquí podría estar desfasado.
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+Confirmado, y comprobado contra el remoto:
+
+- **Commit `5da2be9`** — «La transcripción de cómo se decidió todo esto» — está en `origin/claude/sujom-otome-game-uxw5ev`.
+- **`TRANSCRIPCION.md`** está en el árbol del remoto, 825.583 bytes.
+
+Así que está a salvo. Lo digo porque importa: **el contenedor de esta sesión se reemplazó** justo después de aquello, y todo lo que no estuviera pusheado se habría perdido — el fichero original que generé, el script, lo que hubiera suelto. Lo que sobrevivió es exactamente lo que había subido a GitHub.
+
+Dicho de otra forma: hiciste bien en decir que sí. Si lo hubiéramos dejado sólo en el contenedor, ahora no existiría.
+
+## Gabriela  <sub>2026-12-24</sub>
+
+Entonces no se ha perdido nada?
+
+## Claude  <sub>2026-12-24</sub>
+
+Déjame comprobarlo de verdad en vez de tranquilizarte.
+
+> *3 pasos con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+Comprobado. Resumen honesto:
+
+**No se ha perdido nada del proyecto.** El repositorio local y el remoto coinciden exactamente — nada sin subir, nada sin commitear, ni el remoto va por delante. Y ahí está todo:
+
+| | |
+|---|---|
+| Fotos del álbum | **14 instaladas** |
+| Stickers | 40 |
+| Documentos | 11 |
+| Herramientas | 5, incluidas `mide_luna.py` y `comprueba_guardado.js` |
+| Transcripción | 825 KB, en el remoto |
+
+**Lo que sí se perdió** es el directorio temporal de trabajo: quedaba un fichero de 1 KB y nada más. Ahí vivían los zips que me ibas mandando ya descomprimidos, las hojas de contacto que te montaba para comparar, los scripts de prueba, y `transcribe.py`.
+
+Nada de eso duele:
+
+- **Las imágenes** están en OpenArt y en tu propio ordenador, y las aprobadas ya están en el repo.
+- **`transcribe.py`** se reescribe en diez minutos si alguna vez quieres regenerar la transcripción, y el registro del que lee sigue existiendo.
+- **Las hojas de contacto** eran de usar y tirar.
+
+Dos cosas que conviene que sepas:
+
+**Esto va a volver a pasar.** El contenedor se recicla cada cierto tiempo y se lleva todo lo que no esté pusheado. La costumbre que hemos tenido —commitear cada cosa en cuanto está— es justo lo que ha hecho que hoy no duela.
+
+**El otro agente ha avanzado mucho**: de 2 fotos de álbum a 14. Si está trabajando ahora mismo, lo suyo también está a salvo porque ha ido pusheando.
+
+## Gabriela  <sub>2026-12-24</sub>
+
+Necesito una transcripción total de este chat por favor
+
+## Claude  <sub>2026-12-24</sub>
+
+Lo compruebo antes de prometer: la transcripción que hay llega al 23 de septiembre, y el registro del que salió vivía en el contenedor que se reemplazó.
+
+> *2 pasos con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+El registro nuevo sólo llega hasta el **10 de septiembre** — lo anterior se fue con el contenedor viejo y existe únicamente en el fichero que commiteamos. Así que la transcripción total hay que coserla de las dos fuentes. Compruebo primero que encajan sin huecos ni repeticiones.
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+Encajan: el fichero tiene 195 turnos tuyos antes del 10 de septiembre y el registro cubre de ahí en adelante. Coso por esa línea.
+
+> *2 pasos con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+Mi script ha truncado el fichero: Python abre el destino en modo escritura **antes** de calcular el contenido, así que al abortar lo dejó vacío. Lo restauro — está en git y además hice copia.
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+Restaurado, 825.583 bytes. Corrijo el orden: primero se calcula, luego se escribe.
+
+> *1 paso con herramientas: Bash*
+
+## Claude  <sub>2026-12-24</sub>
+
+La costura por fecha pierde turnos: el registro nuevo, al ser posterior a una compresión, tiene menos mensajes de ese tramo que el fichero commiteado (43 frente a 93). Coso por el final del fichero, no por una fecha.
+
+> *1 paso con herramientas: Bash*
