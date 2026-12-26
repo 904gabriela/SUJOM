@@ -22,7 +22,7 @@ no sólo en su dibujo:
 
 > **Corregido el 26/12.** Aquí ponía que Reiko sale bailando. No: el
 > 10/09 confirmó los cuatro avatares con el selfie. Es también el fichero
-> instalado. La cita exacta (`TRANSCRIPCION.md`, L14107–14111):
+> instalado. La cita exacta (`TRANSCRIPCION.md`, L14105–14109):
 >
 > > Claude: «Con ésta y el selfie de Reiko están **los cuatro**.
 > > ¿Confirmas la cuarta de Kenta y los instalo?»
