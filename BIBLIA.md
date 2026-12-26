@@ -132,7 +132,9 @@ crear su perfil. Este documento lo dio durante un tiempo por
 
 Constan en el repositorio como decisiones de Gabriela, pero el mensaje
 original no está en `TRANSCRIPCION.md`. Las dos primeras se habrían
-tomado en otra conversación. **Ni se dan por verificadas ni se descartan.**
+tomado en la conversación con el otro agente del 22 y 23/09. La
+transcripción sí tiene mensajes de esas fechas; lo ausente es esa otra
+conversación. **Ni se dan por verificadas ni se descartan.**
 
 | Decisión | Qué hay | Qué falta |
 |---|---|---|

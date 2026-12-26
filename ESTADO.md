@@ -16,6 +16,11 @@ Complementa a los otros documentos, no los sustituye:
 | **`art-crudo/ENCARGO-ALBUM.md`** | El plan de las 26 fotos. |
 | **`ESTADO.md`** ← este | La foto de conjunto y el plan. |
 
+La guía web «Volver a ASSIST» (24/12) queda como **referencia del
+prototipo**. Algunas decisiones que presenta como confirmadas, como el
+laboratorio y *heels*, están pendientes de verificar. Si no coincide con
+estos documentos, mandan los documentos.
+
 ---
 
 ## 1. Qué es
@@ -287,8 +292,8 @@ Decidido desde el primer encargo. No es un hueco ni un pendiente.
 2. ~~Relanzar `kenta_cat`.~~ **Hecha y aprobada**, igual que `ryu_ramen`.
 3. **Localizar la aprobación de las seis escenas sin contradicción
    detectada**: `ryu_fw`, `kenta_city`, `kenta_room`, `reiko_door`,
-   `lara_fest` y `group_fest`. **Ninguna está aprobada para producir.** La
-   tabla está en `ENCARGO-ALBUM.md`, «Estado de lo que falta».
+   `lara_fest` y `group_fest`. **Sin aprobación localizada; producción en
+   espera.** No están rechazadas. La tabla está en `ENCARGO-ALBUM.md`, «Estado de lo que falta».
 4. **No producir** `ryu_hosp` (bloqueada), `lara_paper` (no es canon) ni
    los papeles de Kenta y Reiko (pendientes de validación).
 

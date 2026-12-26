@@ -39,14 +39,14 @@ Revisado el 26/12 contra las fichas de los personajes y contra
 primero sólo dice que la escena no choca con nada decidido. Lo segundo
 necesita un sí de Gabriela que se pueda localizar.
 
-| Escena | Contradicción | ¿Aprobada para producir? |
+| Escena | Contradicción | Estado |
 |---|---|---|
-| `kenta_city` | No detectada | **No.** Hubo un permiso general, no de esta escena (ver abajo) |
-| `ryu_fw` (y su gemela) | No detectada | **No.** Sin aprobación localizada |
-| `kenta_room` (y su gemela) | No detectada | **No.** Sin aprobación localizada |
-| `reiko_door` / `sys_door` | No detectada | **No.** Sin aprobación localizada |
-| `lara_fest` | No detectada | **No.** Sin aprobación localizada |
-| `group_fest` | No detectada | **No.** Sin aprobación localizada |
+| `kenta_city` | No detectada | Sin aprobación localizada; producción en espera. Hubo un permiso general (ver abajo) |
+| `ryu_fw` (y su gemela) | No detectada | Sin aprobación localizada; producción en espera |
+| `kenta_room` (y su gemela) | No detectada | Sin aprobación localizada; producción en espera |
+| `reiko_door` / `sys_door` | No detectada | Sin aprobación localizada; producción en espera |
+| `lara_fest` | No detectada | Sin aprobación localizada; producción en espera |
+| `group_fest` | No detectada | Sin aprobación localizada; producción en espera |
 
 **Lo único parecido que se ha encontrado:** el 21/09 un agente propuso
 empezar por las fotos sin gente —«el ramen, la ciudad, el callejón del
@@ -55,9 +55,12 @@ generar, no el contenido de cada foto. El 26/12 pidió no empezar el álbum
 todavía, y eso es lo vigente. «La ciudad» no decía si era la de Kenta o
 la de Reiko.
 
-Las decisiones del álbum del 22 y 23/09 se tomaron en otra conversación
-que no está en `TRANSCRIPCION.md`. Si allí hubo aprobaciones, hay que
+Lo que falta es la conversación con el otro agente del 22 y 23/09, donde
+se trabajó el álbum. `TRANSCRIPCION.md` sí contiene mensajes de esas
+fechas, pero de otra conversación. Si allí hubo aprobaciones, hay que
 localizarlas.
+
+**Las seis están en espera, no rechazadas.**
 
 ### No producir
 

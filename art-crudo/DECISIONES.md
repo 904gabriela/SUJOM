@@ -21,8 +21,16 @@ no sólo en su dibujo:
 | **Reiko** | Un selfie, de frente, con la media sonrisa medida | Se probaron las dos opciones que pidió, bailando y selfie. Bailando no se leía a tamaño de avatar. |
 
 > **Corregido el 26/12.** Aquí ponía que Reiko sale bailando. No: el
-> 10/09 se le presentaron los cuatro avatares con «el selfie de Reiko» y
-> lo confirmó junto con el de Kenta. Es también el fichero instalado.
+> 10/09 confirmó los cuatro avatares con el selfie. Es también el fichero
+> instalado. La cita exacta (`TRANSCRIPCION.md`, L14107–14111):
+>
+> > Claude: «Con ésta y el selfie de Reiko están **los cuatro**.
+> > ¿Confirmas la cuarta de Kenta y los instalo?»
+> >
+> > Gabriela: «sí, la cuarta»
+>
+> «La cuarta» es la de Kenta. El selfie de Reiko queda aprobado en
+> contexto, porque iba en la misma pregunta.
 >
 > La columna «Por qué» mezcla el motivo de la elección con lecturas de
 > un agente (lo de Ryu y la app). Lo aprobado es la imagen, no la lectura.
@@ -198,7 +206,8 @@ libre el modelo se la inventa.
 ## El laboratorio: DECISIÓN REPORTADA, falta la fuente
 
 > ⚠️ La cita de abajo se atribuye a Gabriela, pero el mensaje original no
-> está en `TRANSCRIPCION.md`. Se conserva tal cual, sin darla por
+> está en `TRANSCRIPCION.md`. Estaría en la conversación que tuvo con el
+> otro agente el 22 y 23/09. Se conserva tal cual, sin darla por
 > verificada ni descartarla. Lo mismo vale para los detalles que siguen.
 
 Afecta a `sys_chairs` y `ryu_lab`, y a cualquier imagen de los cuatro

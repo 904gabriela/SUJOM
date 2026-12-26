@@ -337,8 +337,8 @@ El plan está escrito en `art-crudo/ENCARGO-ALBUM.md`. Resumen:
   nadie. **La referencia del álbum es `portrait.png`, el diseño de
   personaje, nunca `avatar.png`** — está en `BIBLIA.md` y en
   `DECISIONES.md`, «La referencia arrastra su equipaje».
-- ⚠️ **El álbum está parado.** De lo que falta, ninguna escena está
-  aprobada para producir. `ryu_hosp` está bloqueada y `lara_paper` no es
+- ⚠️ **El álbum está parado.** Seis escenas están sin aprobación
+  localizada, con la producción en espera; no están rechazadas. `ryu_hosp` está bloqueada y `lara_paper` no es
   canon. Lee «Estado de lo que falta» en `ENCARGO-ALBUM.md` y no lances
   nada hasta que Gabriela lo reanude.
 
