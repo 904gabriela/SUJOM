@@ -20,11 +20,11 @@ Cada personaje tiene **dos registros**:
 
 - **Su diseño original**, pintado, para cuando está de verdad presente:
   el perfil, la galería, las videollamadas. Ya existe.
-- **Su versión chibi**, para el chat: el avatar del círculo y los
-  stickers que manda.
+- **Su versión chibi**, sólo para los stickers que manda.
 
-El jugador vive en el mismo mundo: su avatar es un chibi como el de
-ellos. Nadie se sale del estilo porque el estilo es doble para todos.
+> **El avatar ya no es chibi.** Se planteó así al principio y Gabriela lo
+> cambió el 10/09. Cada uno tiene su propia foto de perfil: ver
+> `ENCARGO-PERSONAJES.md`, «Qué se ve en cada avatar».
 
 ## Lo que ya está probado
 
@@ -249,8 +249,8 @@ Cuatro cosas que el bloque tiene que decir, y las cuatro se pagaron caras:
     <pj>-triste     lágrima
     <pj>-sorpresa   interrogación o rayas de sorpresa
 
-Para `ryu`, `kenta`, `lara`, `reiko`. **El avatar del chat de cada uno
-sale de recortarle la cabeza al neutral**, no se encarga aparte.
+Para `ryu`, `kenta`, `lara`, `reiko`. **El avatar no sale de aquí**: cada
+uno tiene su propia foto (`ENCARGO-PERSONAJES.md`).
 
 La marca de emoción no es adorno: a 120 px en un chat, **lo que se lee es
 la marca**, no la cara. Por eso la llevan todos los sets de referencia.

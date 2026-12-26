@@ -16,9 +16,16 @@ no sólo en su dibujo:
 | | Qué se ve | Por qué |
 |---|---|---|
 | **Ryu** | Su mano y un vaso en la barra de un bar | No enseña la cara. Es el único al que la app le apareció en el móvil sin descargarla. |
-| **Kenta** | Selfie haciéndose el malote | Pedido así con esas palabras. |
+| **Kenta** | Selfie haciéndose el malote | Pedido así con esas palabras, y elegida «la cuarta» (10/09). |
 | **Lara** | Sándwich, su perro | No sale ella. Es lo que elegiría. |
-| **Reiko** | Bailando | Lo que dejó de hacer. |
+| **Reiko** | Un selfie, de frente, con la media sonrisa medida | Se probaron las dos opciones que pidió, bailando y selfie. Bailando no se leía a tamaño de avatar. |
+
+> **Corregido el 26/12.** Aquí ponía que Reiko sale bailando. No: el
+> 10/09 se le presentaron los cuatro avatares con «el selfie de Reiko» y
+> lo confirmó junto con el de Kenta. Es también el fichero instalado.
+>
+> La columna «Por qué» mezcla el motivo de la elección con lecturas de
+> un agente (lo de Ryu y la app). Lo aprobado es la imagen, no la lectura.
 
 **Los 40 stickers**: 6 de emoción × 4 personajes + 4 propios de cada
 uno. Tono aprobado: *«monigotes feos»*, graciosos, **no ultra cute**.
@@ -95,8 +102,8 @@ había entendido en la primera. No repetirlo.
 
 ## Sin resolver, y son decisiones suyas
 
-**En qué año transcurre el juego.** Bloquea el arreglo de las fechas de
-ingreso, que no dan los años que la historia dice. Ver `BIBLIA.md`.
+**En qué año transcurre el juego.** Pertenece a la historia, que está
+aplazada. No hay que preguntarlo antes. Ver `BIBLIA.md`.
 
 ---
 
@@ -153,7 +160,11 @@ para pagarle la quimio. La oficina y Ainsel no existen.
 
 Y al corregirlo se volvió a suponer: se propuso ballet. La biblia sólo
 decía «bailarina», y rellenar el hueco con lo primero que viene no es
-leerla. Ya dice **heels**.
+leerla.
+
+> ⚠️ **Heels es una decisión reportada.** Que Reiko es bailarina y no
+> empresaria está en palabras de Gabriela. La modalidad consta sólo aquí
+> y en un commit: falta localizar su mensaje. Ni verificada ni descartada.
 
 > Antes de describir una escena, lee la fila del personaje en
 > `BIBLIA.md`. Si el texto de la foto no cuadra con ella, pregunta; no
@@ -184,7 +195,11 @@ libre el modelo se la inventa.
 
 ---
 
-## El laboratorio: DECIDIDO
+## El laboratorio: DECISIÓN REPORTADA, falta la fuente
+
+> ⚠️ La cita de abajo se atribuye a Gabriela, pero el mensaje original no
+> está en `TRANSCRIPCION.md`. Se conserva tal cual, sin darla por
+> verificada ni descartarla. Lo mismo vale para los detalles que siguen.
 
 Afecta a `sys_chairs` y `ryu_lab`, y a cualquier imagen de los cuatro
 dentro de la instalación.
@@ -303,7 +318,7 @@ hecha por Kenta en vez de cómo está dibujado Kenta.
 > quieres lo que hay dentro, cambia la referencia. Prohibirlo en el
 > prompt no gana, igual que con las palabras.
 
-**La regla, y vale para las 21 escenas que quedan:**
+**La regla, y vale para las escenas que quedan:**
 
 - La referencia del álbum es **`assets/characters/<id>/portrait.png`**,
   el diseño de personaje. **Nunca `avatar.png`.**

@@ -67,7 +67,7 @@ Las hojas de diseño mandan. Están en `art-crudo/` y son de septiembre de
 > toy, cabeza redonda y esponjosa, ojos oscuros y redondos, patas cortas.
 > No es un terrier de pelo duro: se pidió así una vez y estaba mal. Siete
 > años y una oreja rota.
-| **Reiko Kimura** | 25 | Bailarina **de heels** —baile con tacones—, no de ballet. Segura de sí misma, le gusta intimidar a los hombres | Su padre las abandonó al saber del embarazo. Su madre lo dio todo por ella y hace un año enfermó de leucemia. Reiko dejó el baile y sirve en bares y discotecas para pagarle la quimio. Una gata siamesa, Jade. Pelo gris claro, ojos casi blancos. |
+| **Reiko Kimura** | 25 | Bailarina (la modalidad, *heels*, es una decisión reportada: ver «Reportado, falta la fuente»). Segura de sí misma, le gusta intimidar a los hombres | Su padre las abandonó al saber del embarazo. Su madre lo dio todo por ella y hace un año enfermó de leucemia. Reiko dejó el baile y sirve en bares y discotecas para pagarle la quimio. Una gata siamesa, Jade. Pelo gris claro, ojos casi blancos. |
 
 ## Lo que el repo contradice ahora mismo
 
@@ -102,16 +102,43 @@ Dos cosas más, pequeñas y sueltas:
   | Lara | C-03 | 21/06/2024 | 17 | 18 | 1 año |
   | Reiko | C-05 | 09/09/2024 | 25 | 25 | recién llegada |
 
-  Las cuentas de la derecha son las buenas: son las que dice la
-  historia. Las fechas de la izquierda no las sostienen, porque entre
-  todas hay diez meses. **Se arreglan moviendo las fechas, no las
-  edades.**
+  ⚠️ **Esta tabla es una resta, no una decisión.** Gabriela dijo que
+  unos llevan un año y otros cinco, sin decir quién. Las edades de ahora
+  son suyas, y que Lara entró con 17 también. Las fechas de ingreso, las
+  otras tres edades de entrada y los números de sujeto salen del
+  prototipo y están **pendientes de validación**. No atribuyas una
+  duración a cada personaje a partir de aquí. Se ve al llegar a la
+  historia; no hay que resolverlo antes.
 
-  Y para poder moverlas falta un número que no está escrito en ningún
-  sitio: **en qué año transcurre el juego.** Mientras eso no se
-  decida, cualquier fecha que se ponga es a ojo.
-- **No hay ningún C-01.** Los sujetos van del C-02 al C-05. O es a
-  propósito y significa algo, o es un hueco.
+### C-1 es el jugador
+
+Decidido desde el primer encargo (27/08, secciones 5 y 22) y repetido el
+30 y el 31/08. No es un hueco en la numeración. El jugador no lo sabe al
+crear su perfil. Este documento lo dio durante un tiempo por
+«pendiente», y era un error.
+
+### Lo que el prototipo escribió y no es canon
+
+- **La cesión de Lara por dinero.** Que sus padres firmen una tutela a
+  cambio de una cantidad **no es canon**. En su ficha se lleva bien con
+  ellos y descargó la app por aburrimiento y soledad. Cambiar su edad de
+  ingreso a 17 no aprobó esa trama.
+- **Los contratos de Kenta y de Reiko.** Que se firme un contrato de
+  afiliación sí es de Gabriela. El texto, las cláusulas y las fechas de
+  esos dos papeles los escribió el prototipo: **pendientes de
+  validación**.
+
+### Reportado, falta la fuente
+
+Constan en el repositorio como decisiones de Gabriela, pero el mensaje
+original no está en `TRANSCRIPCION.md`. Las dos primeras se habrían
+tomado en otra conversación. **Ni se dan por verificadas ni se descartan.**
+
+| Decisión | Qué hay | Qué falta |
+|---|---|---|
+| El laboratorio se ve por cámaras o informes | Cita atribuida en `DECISIONES.md` y arte instalado | El mensaje original |
+| Reiko baila *heels* | Afirmación en `DECISIONES.md` y en un commit del 23/09. «Bailarina» sí está en su ficha | El mensaje original |
+| Aspecto final de Kenta | El arte actual es rubio. El texto del 31/08 dice «messy light/silver hair». El avatar que eligió el 10/09 («sí, la cuarta») es rubio, pero lo que se decidía era la pose | La imagen o el mensaje que lo cierre |
 
 ## El arte final lo dibujan personas
 
@@ -236,7 +263,8 @@ Dos motivos, y el segundo es el que manda:
   son obligatorios de todos modos: el guion los usa en 93 sitios.
 - **Las referencias de las hojas no son el diseño.** En la hoja de
   Kenta la imagen de referencia tiene el pelo rojo y el arte pintado lo
-  tiene rubio. Manda el arte.
+  tiene rubio. Se ha trabajado con el rubio, pero su aspecto final está
+  en «Reportado, falta la fuente».
 
 ## Hecho ya
 
@@ -246,9 +274,8 @@ Dos motivos, y el segundo es el que manda:
   Lara era rubia de ojos verdes en el código y es rosa.
 - El perro es Sándwich.
 - **Lara entró con 17.** El registro interno decía 21, que la hacía
-  más joven ahora que cuando entró. Con 17 encaja además con el
-  documento de su álbum: por eso hay una cesión de tutela y por eso
-  la firman sus padres y no ella.
+  más joven ahora que cuando entró. Lo pidió Gabriela el 11/09. Es sólo
+  la edad: no valida la cesión de tutela del prototipo.
 
 De ahí salió un efecto que no estaba previsto: **la pequeña del grupo
 ahora es Lara, no Kenta.** Reiko le soltaba al jugador "ignora al menor

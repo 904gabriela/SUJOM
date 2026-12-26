@@ -3,6 +3,11 @@
 Para la artista que dibuja al reparto. Quién es cada uno está en
 `BIBLIA.md`, que manda sobre cualquier otra cosa escrita.
 
+> ⚠️ **Antes de enviar este encargo: el aspecto final de Kenta.** El arte
+> actual lo pinta rubio y el texto de su ficha (31/08) dice pelo claro o
+> plateado. Falta localizar la imagen o el mensaje que lo cierra. No se
+> da ninguno por definitivo.
+
 Cuatro personajes: **Ryu**, **Kenta**, **Lara** y **Reiko**.
 
 ## Cuántas piezas son
@@ -11,7 +16,7 @@ Cuatro personajes: **Ryu**, **Kenta**, **Lara** y **Reiko**.
 
 | Pieza | Por personaje | Qué es |
 |---|---|---|
-| Avatar | 1 | La foto de perfil. La que más se ve de todo el juego. |
+| Avatar | 1 | La foto de perfil que habría elegido cada uno. **No siempre es su cara.** |
 | Expresiones | 6 | Neutral, contento, tímido, enfadado, triste, sorpresa. |
 | Retrato | 1 | La ficha del personaje. Cuerpo o medio cuerpo, vertical. |
 | Videollamada | 2 | Dos únicos momentos: asustado y aliviado. |
@@ -45,9 +50,22 @@ los tamaños reales en pantalla, medidos en el juego:
 | Pantalla de final | 96 px |
 
 El avatar se ve en un círculo de 34 px cientos de veces por partida.
-Eso quiere decir que **la cara tiene que llenar el cuadro**: un plano
-general precioso a 34 px es una mancha. Se recorta en círculo, así que
-lo que toque las esquinas se pierde.
+Eso quiere decir que **el motivo tiene que llenar el cuadro**, sea una
+cara, una mano o un perro: un plano general precioso a 34 px es una
+mancha. Se recorta en círculo, así que lo que toque las esquinas se
+pierde.
+
+## Qué se ve en cada avatar
+
+Elegidos por Gabriela en septiembre. Los cuatro son distintos a
+propósito, como en Mystic Messenger.
+
+| | Motivo | Lo que no hay que cambiar |
+|---|---|---|
+| **Ryu** | Su mano y un vaso en la barra de un bar | **No se le ve la cara** |
+| **Kenta** | Un selfie haciéndose el malote | La cara llena el cuadro y se nota su brazo estirado |
+| **Lara** | Sándwich, su perro | **No sale ella.** Mini toy blanco y rizado |
+| **Reiko** | Un selfie | Se le ve la cara. No sale bailando: se probó y no se leía en pequeño |
 
 Los stickers son la excepción: se ven a **140 px de alto**, que da
 para el cuerpo entero y para que se lea la marca de emoción flotando.
@@ -103,8 +121,8 @@ tamaño y el recorte, que están probados en pantalla.
 
 Por si ahorran una vuelta:
 
-- **La cara a contraluz, o muy pequeña dentro del cuadro.** A 34 px
-  desaparece. Se arregla acercando el plano.
+- **El motivo del avatar a contraluz, o muy pequeño en el cuadro.** A
+  34 px desaparece. Se arregla acercando el plano.
 - **El tono de piel cambiando entre piezas del mismo personaje.** Una
   pieza sola no canta; las diez juntas en la misma conversación, sí.
   Hay una herramienta que lo mide, `tools/criba_chibi.py`, que avisa

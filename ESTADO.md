@@ -3,7 +3,7 @@
 Dónde está SUJOM, qué se ha hecho, qué falta y en qué orden.
 
 Rama `claude/sujom-otome-game-uxw5ev`, que es la rama por defecto del
-repositorio. 71 commits.
+repositorio.
 
 Complementa a los otros documentos, no los sustituye:
 
@@ -42,10 +42,10 @@ ya están dentro. Ellos creen que están chateando.
 |---|---|
 | **Motor** | Funcionando. ~10.500 líneas de JS, sin build ni dependencias. |
 | **Guion** | Cuatro rutas completas (~1.000 líneas cada una) + común + secreta. **Contradice la biblia en cuatro sitios.** |
-| **Stickers** | **40 de 40 instalados.** |
+| **Stickers** | **40 de 40 en `assets/`**, pero ninguna conversación los usa todavía: el guion sólo manda tres emojis. |
 | **Fotos de perfil** | **4 de 4 instaladas.** |
 | **Retratos y expresiones** | Generados, en `assets/`. Provisionales. |
-| **Álbum** | **14 de 26 instaladas** (`ryu_ramen`, `kenta_cat`, `reiko_coffee`, `ryu_cross`, `lara_momo`, `kenta_ramen`, `lara_coffee`, `sys_chairs`, `lara_outfit`, `ryu_window`, `reiko_city`, `reiko_city` gemela, `reiko_office`, `ryu_lab`). El resto sigue dibujado por código. |
+| **Álbum** | **13 bases de 23 y 1 gemela de 3 instaladas** (`ryu_ramen`, `kenta_cat`, `reiko_coffee`, `ryu_cross`, `lara_momo`, `kenta_ramen`, `lara_coffee`, `sys_chairs`, `lara_outfit`, `ryu_window`, `reiko_city`, `reiko_city` gemela, `reiko_office`, `ryu_lab`). El resto sigue dibujado por código. |
 | **Comprobaciones** | Dos scripts. No hay suite ni CI. |
 | **Pieles** | Una, `piel-noche.css`, cargada siempre. No hay selector. |
 
@@ -69,9 +69,8 @@ es rosa**. Y el perro pasó a llamarse Sándwich.
 
 **Lara entró con 17, no con 21.** El registro interno la hacía más
 joven ahora que cuando entró. Corregido en `data/files.js`,
-`data/browser.js` y `data/story/lara.js`. Al arreglarlo encajó solo con
-el documento de su álbum: por eso hay una cesión de tutela y por eso la
-firman sus padres y no ella.
+`data/browser.js` y `data/story/lara.js`. Es sólo la edad: la cesión de
+tutela por dinero que cuenta el prototipo **no es canon**.
 
 **Sándwich es un mini toy blanco de pelo rizado** — bichón o caniche
 toy. Se pidió una vez como terrier de pelo duro y estaba mal.
@@ -156,13 +155,15 @@ en su dibujo:
 | **Ryu** | Su mano y un vaso en la barra de un bar | No enseña la cara. Es el único al que la app le apareció sola. |
 | **Kenta** | Selfie haciéndose el malote | |
 | **Lara** | Sándwich, su perro | No sale ella. Es lo que elegiría. |
-| **Reiko** | Bailando | Lo que dejó de hacer. |
+| **Reiko** | Un selfie | Bailando se probó y no se leía a tamaño de avatar. |
 
 **El álbum, en marcha.** 26 fotos en 16 escenas. Descontando el archivo
 vacío, la foto repetida a propósito y la puerta que sale dos veces:
 **23 imágenes base + 3 gemelas pintadas = 26**. Las otras cuatro
 «gemelas» las hace el motor o reutilizan otra imagen: contar fotos con
-versión corrupta no es contar encargos.
+versión corrupta no es contar encargos. Ese total es un inventario
+técnico, no una obligación: `ryu_hosp` está bloqueada y `lara_paper`
+descansa en una trama que no es canon (ver `ENCARGO-ALBUM.md`).
 
 ### 3.4 Herramientas
 
@@ -174,6 +175,8 @@ versión corrupta no es contar encargos.
   encuadre, marco, tono de piel contra el arte pintado, y dispersión de
   piel dentro del conjunto. Cada umbral lleva escrito de dónde sale.
 - **`tools/procesa_ui.py`** — piezas de interfaz.
+- **`tools/mide_luna.py`** — encuentra la luna en una foto pintada y da
+  la línea de `luna` lista para pegar.
 - **`tools/comprueba_guardado.js`** — la red de `state.js`: guardar,
   cargar y comprobar que vuelve lo mismo, más una huella de la forma
   del guardado. Verificado que **salta** ante un cambio de forma real y
@@ -241,27 +244,17 @@ a redibujar.
 
 Cosas que faltan y que no son obvias.
 
-### El álbum no tiene por dónde entrar
+### Los tres `paper` no admiten fondo pintado
 
-**`photo()` en `src/engine/art.js` sólo sabe dibujar SVG.** No existe
-el equivalente de `portraits.js` para las fotos: los personajes tienen
-capa de resolución con respaldo automático, el álbum no.
+**La entrada de arte del álbum ya existe** (`artLayer()` en
+`src/engine/art.js`): el fichero va a `assets/album/` y el campo `img` o
+`imgCorrupt` a `data/photos.js`. Si el fichero falta, se ve el dibujo de
+código. La coordenada de `luna` de `ryu_window` ya está medida sobre su
+imagen; la de `dup` en `kenta_city` habrá que elegirla cuando tenga arte.
 
-Consecuencia práctica: **aunque se aprueben las 23 imágenes, hoy no hay
-manera de meterlas en el juego.** Hace falta:
-
-1. Un campo en `data/photos.js` que apunte al fichero.
-2. Que `photo()` lo use y caiga en la escena SVG si falta.
-3. Volver a medir las coordenadas de `luna` y `dup`, que están tomadas
-   sobre el SVG actual y no valdrán sobre una imagen pintada.
-
-Es trabajo de motor, no de arte, y **conviene hacerlo antes de generar
-las 23**, no después.
-
-⚠️ **Ya hay dos imágenes aprobadas —`ryu_ramen` y `kenta_cat`— esperando
-a que esto exista.** Cuanto más se tarde, más imágenes aprobadas se
-acumulan sin poder comprobarse dentro del juego, que es donde de verdad
-se ve si funcionan. **Es el siguiente paso.**
+Lo que no admite imagen son los tres documentos: `artLayer()` sale antes
+porque la imagen taparía el texto. Es un cambio técnico pendiente. No
+urge: el contenido de esos papeles tampoco está validado.
 
 ### Lo que no verifica nadie
 
@@ -276,12 +269,13 @@ tocarlos.
 El registro interno guarda la edad al entrar, y restando salen los años
 que llevan dentro: Ryu 6, Kenta 5, Lara 1, Reiko recién llegada. Pero
 las cuatro fechas de ingreso caben en diez meses. Se arregla moviendo
-las fechas, y para eso falta saber **en qué año transcurre el juego**,
-que no está escrito en ningún sitio.
+las fechas, y para eso falta saber **en qué año transcurre el juego**.
+Las fechas y esa resta son del prototipo y están pendientes de
+validación; se ven al llegar a la historia.
 
-### No hay ningún C-01
+### C-1 es el jugador
 
-Los sujetos van del C-02 al C-05. O significa algo, o es un hueco.
+Decidido desde el primer encargo. No es un hueco ni un pendiente.
 
 ---
 
@@ -289,17 +283,16 @@ Los sujetos van del C-02 al C-05. O significa algo, o es un hueco.
 
 ### Ahora — terminar el álbum
 
-1. **Construir la entrada de arte del álbum** (hueco de arriba). Antes
-   de generar, no después.
-2. ~~Relanzar `kenta_cat`.~~ **Hecha y aprobada**, igual que
-   `ryu_ramen`. Las dos escenas de prueba están cerradas.
-3. **Las 21 escenas restantes**, en tandas de dos o tres. La receta
-   está validada con las dos, y las reglas que costaron están en
-   `DECISIONES.md`: el sujeto manda sobre la prohibición, la referencia
-   es el diseño de personaje y no el avatar, y el registro se comprueba
-   abriendo los `portrait.png`.
-4. **Las 2 gemelas pintadas** (`ryu_fw` y `kenta_room`). Las otras
-   cuatro ya las hace el código.
+1. ~~Construir la entrada de arte del álbum.~~ **Hecha.**
+2. ~~Relanzar `kenta_cat`.~~ **Hecha y aprobada**, igual que `ryu_ramen`.
+3. **Localizar la aprobación de las seis escenas sin contradicción
+   detectada**: `ryu_fw`, `kenta_city`, `kenta_room`, `reiko_door`,
+   `lara_fest` y `group_fest`. **Ninguna está aprobada para producir.** La
+   tabla está en `ENCARGO-ALBUM.md`, «Estado de lo que falta».
+4. **No producir** `ryu_hosp` (bloqueada), `lara_paper` (no es canon) ni
+   los papeles de Kenta y Reiko (pendientes de validación).
+
+⚠️ **El álbum está parado hasta que Gabriela lo reanude.**
 
 Cada tanda cuesta una vuelta de conversación: `cdn.openart.ai` no llega
 desde la sesión, así que el agente lanza y Gabriela descarga el zip y
@@ -326,12 +319,11 @@ Reiko, y cambiar de piel a Ryu y a Lara.
 
 ## 8. Decisiones pendientes de Gabriela
 
-Ninguna bloquea el álbum salvo la primera, y sólo cuando se llegue a
-esa foto.
+Ninguna hay que tomarla ahora.
 
-- **`sys_chairs`** — «OCUPACIÓN: 4/4 · PROTOCOLO: LAZO DORADO». Cuatro
-  sillones con los cuatro dentro. Es la foto que lo cuenta todo, y no
-  está decidido si se les ve la cara.
 - **En qué año transcurre el juego.** Bloquea el arreglo de las fechas.
 - **Si hacen falta más pieles.** Hoy hay una y no hay selector.
-- **Si el C-01 significa algo** o es un descuido.
+
+**`sys_chairs` ya no está aquí:** su arte está instalado y su
+planteamiento es una decisión reportada (`BIBLIA.md`, «Reportado, falta
+la fuente»).

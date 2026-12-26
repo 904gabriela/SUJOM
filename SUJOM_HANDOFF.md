@@ -96,7 +96,9 @@ una línea de interfaz.
 
 **`src/engine/art.js`** — Dibuja por código, en SVG, los retratos, los
 chibis, las 16 escenas del álbum y las cámaras. Es el respaldo de todo
-lo anterior y también lo que se ve ahora mismo en el álbum.
+lo anterior. En el álbum sólo se ve en las fotos sin arte pintado; las
+demás entran por `artLayer()`, con `img` / `imgCorrupt` de
+`data/photos.js`.
 
 **`src/engine/story.js`** — Registro de sesiones, desbloqueos, reloj
 interno, fases y no-leídos. `audit()` y `stats()` existen y son útiles
@@ -153,9 +155,10 @@ Decisiones tomadas, con su motivo. **No deshacerlas sin hablarlo.**
    - `nosun` — la luna que lleva tres semanas sin moverse.
 
    ⚠️ **Las dos llevan coordenadas en `data/photos.js`** (`luna:
-   [cx,cy,r]`, `dup: {de,a}`) **medidas sobre el SVG actual.** En
-   cuanto entre arte pintado hay que volver a medirlas o la luna
-   aparecerá pegada en un trozo de cielo vacío.
+   [cx,cy,r]`, `dup: {de,a}`). La de `luna` en `ryu_window` ya está
+   medida sobre su imagen pintada (`tools/mide_luna.py`). La de `dup` en
+   `kenta_city` sigue medida sobre el SVG: hay que elegirla de nuevo
+   cuando esa foto tenga arte.
 
 7. **Lo que el jugador tiene que leer como prueba va fuera del filtro
    de corrupción.** El glitch es ambiente; una prueba ilegible no
@@ -205,7 +208,7 @@ la partida se pierde sin que nadie se entere. Comprueba cuatro cosas:
 
 **`conditions.js`, `story.js`, `chat.js` y la interfaz no los mira
 nadie**, y es una decisión de Gabriela, no un descuido: no los está
-tocando nadie y lo que viene son 21 escenas de arte. Cuando alguien
+tocando nadie. Cuando alguien
 vaya a tocar esos sistemas, se cubren entonces. **No montes una suite
 ni añadas `package.json`** sin preguntar.
 
@@ -283,8 +286,13 @@ has visto como si la hubieras visto.
 
 **El reparto de trabajo:** Gabriela pone y aprueba la dirección de
 arte; tú la conviertes en aplicación. Cuando algo es una decisión
-suya —el año del juego, si a los cuatro se les ve la cara en
-`sys_chairs`— se pregunta, no se elige.
+suya se pregunta, no se elige. Pero **no vuelvas a preguntar lo que ya
+está documentado**: C-1 es el jugador, las cuatro fichas mandan sobre el
+guion, y lo demás está en `BIBLIA.md` y `DECISIONES.md`.
+
+**Distingue siempre tres cosas:** decisión de Gabriela, propuesta de un
+agente aceptada en contexto, y añadido del prototipo. Que algo esté en
+el juego no lo convierte en canon.
 
 **Los encargos escritos** están en `art-crudo/`:
 `ENCARGO-PERSONAJES.md` (lo que se le pasa a la artista),
@@ -308,8 +316,10 @@ El plan está escrito en `art-crudo/ENCARGO-ALBUM.md`. Resumen:
 
 - Son **26 fotos** en `data/photos.js`, en 16 escenas.
 - Descontando el archivo vacío, la foto repetida a propósito y la
-  puerta que sale dos veces: **23 imágenes base + 6 gemelas
-  corruptas**.
+  puerta que sale dos veces: **23 imágenes base + 3 gemelas
+  pintadas**. Instaladas: 13 bases y 1 gemela.
+- **La entrada de arte ya existe** (`artLayer()`). Los tres documentos
+  aún no admiten fondo pintado.
 - **Hecho ya:** los tres documentos (texto por código) y las dos
   anomalías de código.
 - **`ryu_ramen` — APROBADA.** Estuvo rechazada dos veces: primero por
@@ -327,9 +337,12 @@ El plan está escrito en `art-crudo/ENCARGO-ALBUM.md`. Resumen:
   nadie. **La referencia del álbum es `portrait.png`, el diseño de
   personaje, nunca `avatar.png`** — está en `BIBLIA.md` y en
   `DECISIONES.md`, «La referencia arrastra su equipaje».
-- **Pendiente:** las 21 escenas restantes. No las lances de golpe.
+- ⚠️ **El álbum está parado.** De lo que falta, ninguna escena está
+  aprobada para producir. `ryu_hosp` está bloqueada y `lara_paper` no es
+  canon. Lee «Estado de lo que falta» en `ENCARGO-ALBUM.md` y no lances
+  nada hasta que Gabriela lo reanude.
 
-**Antes de pedir la primera:** las cuatro reglas que costaron estas dos
+**Cuando se reanude, antes de pedir la primera:** las cuatro reglas que costaron estas dos
 escenas están en `art-crudo/DECISIONES.md` y se resumen en que el
 modelo obedece al sujeto y a la referencia, no a las prohibiciones. Si
 sólo puedes recordar dos: la referencia es el diseño de personaje, y el
@@ -358,13 +371,12 @@ contradice — la ruta de Kenta hay que rehacerla, la de Reiko es
 sustitución entera, Ryu y Lara necesitan cambio de piel. **No lo
 empieces sin que te lo pida.**
 
-## Un número que falta y bloquea las fechas
+## Las fechas de ingreso
 
-`BIBLIA.md` lo explica: las edades de ingreso dan cinco y seis años
-dentro, pero todas las fechas caben en diez meses. Se arregla moviendo
-las fechas, y para moverlas hace falta saber **en qué año transcurre el
-juego**, que no está escrito en ningún sitio. Es una decisión de
-Gabriela.
+Las del prototipo no encajan con «unos llevan un año y otros cinco».
+Están **pendientes de validación** junto con los contratos, y se ven al
+llegar a la historia. No hace falta preguntarlo antes. Ojo: varios
+puzles usan esas fechas como clave.
 
 ---
 

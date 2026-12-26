@@ -1,8 +1,12 @@
 # Encargo: el álbum
 
-26 fotos en `data/photos.js`, repartidas en 16 escenas. Ahora mismo
-están dibujadas por código, como SVG, en `src/engine/art.js`. Esto es
-el plan para sustituirlas por arte pintado.
+26 fotos en `data/photos.js`, repartidas en 16 escenas. Trece imágenes
+base y una gemela ya están pintadas; el resto se dibuja por código, como
+SVG, en `src/engine/art.js`.
+
+> ⚠️ **El álbum está parado.** Antes de pedir nada, lee «Estado de lo que
+> falta». Los recuentos de este documento son un inventario técnico: no
+> obligan a producir cada imagen.
 
 > **Esto es un encargo, no un guion para un generador.** El arte final
 > lo dibujan personas (ver `BIBLIA.md`). Lo que se genere aquí son
@@ -25,6 +29,46 @@ el plan para sustituirlas por arte pintado.
 Los dos tamaños importan, pero el que decide es el de 107. Una foto
 que a tamaño grande es preciosa y a 107 px es una mancha marrón no
 sirve: la rejilla es lo que se ve primero y lo que se ve siempre.
+
+## Estado de lo que falta
+
+Revisado el 26/12 contra las fichas de los personajes y contra
+`TRANSCRIPCION.md`.
+
+**«Sin contradicción detectada» no es «aprobada para producir».** Lo
+primero sólo dice que la escena no choca con nada decidido. Lo segundo
+necesita un sí de Gabriela que se pueda localizar.
+
+| Escena | Contradicción | ¿Aprobada para producir? |
+|---|---|---|
+| `kenta_city` | No detectada | **No.** Hubo un permiso general, no de esta escena (ver abajo) |
+| `ryu_fw` (y su gemela) | No detectada | **No.** Sin aprobación localizada |
+| `kenta_room` (y su gemela) | No detectada | **No.** Sin aprobación localizada |
+| `reiko_door` / `sys_door` | No detectada | **No.** Sin aprobación localizada |
+| `lara_fest` | No detectada | **No.** Sin aprobación localizada |
+| `group_fest` | No detectada | **No.** Sin aprobación localizada |
+
+**Lo único parecido que se ha encontrado:** el 21/09 un agente propuso
+empezar por las fotos sin gente —«el ramen, la ciudad, el callejón del
+gato, la ventana»— y Gabriela contestó «Vale!». Autorizaba a empezar a
+generar, no el contenido de cada foto. El 26/12 pidió no empezar el álbum
+todavía, y eso es lo vigente. «La ciudad» no decía si era la de Kenta o
+la de Reiko.
+
+Las decisiones del álbum del 22 y 23/09 se tomaron en otra conversación
+que no está en `TRANSCRIPCION.md`. Si allí hubo aprobaciones, hay que
+localizarlas.
+
+### No producir
+
+- **`ryu_hosp`: BLOQUEADA.** Su justificación actual —la hermana Mei,
+  enferma, y la factura pagada— depende de una trama sustituida. Lo
+  bloqueado es esta foto con este motivo. **No significa que no pueda
+  haber hospitales en el juego.**
+- **`lara_paper`: no es canon.** Muestra a sus padres cediéndola por
+  dinero, y eso no es la historia de Lara.
+- **`kenta_paper` y `reiko_paper`: pendientes de validación.** Firmar un
+  contrato sí es de Gabriela; su texto y sus fechas, del prototipo.
 
 ## Cuántas imágenes hacen falta
 
@@ -78,10 +122,10 @@ SVG, así que el glitch y las anomalías siguen funcionando encima. Si el
 fichero falta, se ve el dibujo de código de siempre — se puede ir
 metiendo foto a foto sin romper nada.
 
-### Las coordenadas hay que volver a medirlas
+### Las coordenadas de las anomalías
 
-`luna` y `dup` están medidas sobre el SVG y no valen sobre una imagen
-pintada.
+`luna` ya está medida sobre la imagen pintada de `ryu_window`. `dup`, en
+`kenta_city`, sigue medida sobre el SVG y no valdrá cuando haya arte.
 
 - **La luna la mide una herramienta:**
 
@@ -136,29 +180,21 @@ importante:
 Lo mismo con la luna de `ryu_window`, que lleva tres semanas en el
 mismo sitio: eso se cuenta oscureciéndola, no pintándola.
 
-Así que el código de anomalías **no se tira, se reescribe**: ahora
-dibuja vectores cian encima de un SVG, y tiene que pasar a operar
-sobre la imagen pintada. Un rectángulo cian sobre una foto no parece
-un detalle de la foto, parece un botón.
+Las dos ya funcionan sobre imágenes pintadas, sin tocar el código.
 
 | Anomalía | Dónde | Por qué |
 |---|---|---|
 | `reflection` | pintada | Un reflejo en un cristal es un objeto. |
-| `band` | pintada | Una pulsera de hospital es un objeto. |
+| `band` | pintada | Una pulsera de hospital es un objeto. Sólo la usa `ryu_hosp`, que está bloqueada. |
 | `door` | pintada | Una puerta con teclado es un objeto. |
 | `wires` | pintada | Cables saliendo de un sillón. |
 | `figure` | pintada | Alguien de pie al fondo que no estaba. |
 | `dup` | **código** | Tiene que ser idéntico de verdad. |
 | `nosun` | **código** | No es un objeto: es que no se ha movido. |
 
-> **Cuidado al sustituir el arte de esas dos.** Las dos llevan
-> coordenadas en `data/photos.js` —`luna: [cx, cy, r]` en `ryu_window`,
-> y `dup: { de, a }` en `kenta_city`— y esas
-> coordenadas apuntan al dibujo que hay **ahora**, que es el SVG. En
-> cuanto entre una imagen pintada, la luna estará en otro sitio y los
-> edificios también. Hay que volver a medirlas sobre la imagen nueva,
-> o la luna aparecerá pegada en un trozo de cielo vacío. Ya pasó una
-> vez, por tener el número clavado en el código en vez de en el dato.
+> **Cuidado al pintar `kenta_city`.** Su `dup: { de, a }` en
+> `data/photos.js` apunta al dibujo SVG. Hay que elegir las dos zonas de
+> nuevo sobre la imagen, o la copia caerá donde no hay edificio.
 
 ## Lo que hay que prohibir en cada encargo
 
@@ -190,23 +226,22 @@ De los errores ya cometidos, por orden de cuántas veces han pasado:
    línea del prompt. Y es el que más pesa a 107 px: lejos, el sujeto
    se convierte en una mancha.
 
-## Lo que todavía no está decidido
+## `sys_chairs`: resuelta
 
-- **`sys_chairs`** dice «OCUPACIÓN: 4/4 · PROTOCOLO: LAZO DORADO».
-  Cuatro sillones con los cuatro dentro. Es la foto que lo cuenta
-  todo, y no está escrito si se les ve la cara o no.
+Su arte está instalado. El planteamiento está en `DECISIONES.md`, «El
+laboratorio», como decisión reportada cuya fuente falta localizar.
 
-Y nada más. Lo demás está decidido.
-
-## Los tres `paper`: decidido y hecho
+## Los tres `paper`: resuelto quién escribe, no qué dicen
 
 Son documentos con texto legible, y el punto 2 de arriba dice que nada
 de texto. Son la excepción, porque ahí el texto *es* la foto.
 
-**Se decidió que lo pone el código, y ya está implementado.** El texto
+**Gabriela decidió que el texto lo pone el código (11/09), y ya está
+implementado.** Eso aprueba el método, **no lo que dicen los papeles**:
+ver «No producir». El texto
 vive en `data/photos.js`, en el campo `doc` de cada uno, y lo dibuja
 `src/engine/art.js`. Al artista se le pide **sólo el papel**, sin nada
-escrito.
+escrito. Hoy el motor todavía no admite ese fondo pintado.
 
 Sale gratis dos veces: se corrige sin volver a encargar nada, y a
 107 px se convierte solo en un bloque ilegible, que es lo que parece
